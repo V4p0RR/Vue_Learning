@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    单向数据绑定: <input type="text" v-bind:value="name">
+    双向数据绑定: <input type="text" v-model:value="name2">
+    <!--v-model默认收集value，故可简写为：-->
+    <input type="text" v-model="name2">
+  </div>
+
+  <script>
+    new Vue({
+      el: '#root',
+      data: {
+        name: '单向数据绑定',//v-bind是单向的数据绑定 页面中表单的值改变不影响data中数据
+        name2: '双向数据绑定',//v-model是双向数据绑定 页面中表单的值的改变会影响data中的数据
+      }                  //注意：v-model只能应用在表单类（输入类）元素上，即要有value值
+    })
+  </script>
+
+</body>
+
+</html>

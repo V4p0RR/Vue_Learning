@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="root">
+    <h1>名称: {{name}}</h1>
+    <h1>地址: {{address}}</h1>
+  </div>
+
+
+  <script type="text/javascript">
+    // 数据代理：通过一个对象代理对另一个对象中属性的操作（读 / 写）
+    let obj1 = {
+      x: 100,
+    }
+    let obj2 = {
+      y: 200,
+    }
+
+    Object.defineProperty(obj2, 'x', {  //注意不要写成properties
+      get() {
+        return obj1.x     //可通过obj2来操作obj1中的x
+      },
+      set(value) {
+        obj1.x = value
+      }
+    })
+
+    const vm = new Vue({  //Vue构造函数会给vm准备很多东西 里面的_data完全来自于data
+      el: '#root',
+      data: {
+        name: '傻逼',   //用defineproperty给vm加上去的属性
+        address: '地球', //有setter和getter
+      }
+    })   //里面有一个_data 就是这里的data
+    //做了数据代理 把_data里的数据映射到外边 可以直接vm.name访问，用了getter
+    //通过vm对象代理data对象中属性的操作
+    //为每一个属性都添加getter和setter
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="root">
+    <school></school> <!--编写组件标签-->
+    <school></school> <!--组件可复用-->
+    <br>
+    <student></student>
+  </div>
+
+
+  <script type="text/javascript">
+    //非单文件组件：一个文件包含n个组件
+    //单文件组件：一个文件只能包含一个组件 以.vue结尾
+
+    //1.创建组件
+    //2.注册组件
+    //3.使用组件标签
+
+
+    //创建school组件
+    const school = Vue.extend({ //里面传配置对象 不能写el
+      //由vm决定为谁服务
+      //组件的data属性必须写成函数式，返回所需要的属性对象，避免一个地方修改，所有用到组件的地方都被改了
+      data() {
+        return {
+          schoolName: '贵州大学',
+          schoolAddress: '花溪',
+        }
+      },
+      //用template属性来编写组件的html格式
+      //用了模板字符串则要用div括起来
+      template: `
+  <div>
+    <h1>学校名称：{{schoolName}}</h1>
+    <h1>学校地址：{{schoolAddress}}</h1>
+    <button @click="showName">点我提示学校名</button>
+  </div>
+     ` ,
+      methods: {  //可配置方法
+        showName() {
+          alert(this.schoolName)
+        },
+      },
+
+    })
+
+    //创建student组件
+    const student = Vue.extend({
+      data() {
+        return {
+          name: '傻逼',
+          age: 18,
+        }
+      },
+
+      template: `
+      <div>
+         <h2>学生名称：{{name}}</h2>
+         <h2>学生年龄：{{age}}</h2>
+      </div>
+      `,
+
+    })
+
+    //全局注册组件 ，所有的vm都能够使用，不用注册
+    Vue.component('student', student)  //第一个参数：组件名称，第二个参数:组件位置
+
+
+    const vm = new Vue({
+      el: '#root',
+      components: { //注册组件(局部注册)
+        school: school,  //定义组件名和组件位置 键值对
+        //全局组件student不用再次注册
+        //同名的可简写 school,
+      }
+    })
+
+    //组件名的写法：
+    //一个单词：首字母大写或小写
+    //两个单词：'my-school' 或MySchool(需要cli的支持)
+    //在组件里面加上name属性，可以让开发者工具里名字改变，不影响注册的名字
+    //可以直接把组件写成一个对象，vm中会自动把他变成组件
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    <h1>{{name}},您好！</h1>
+    姓：<input type="text" v-model="firstName"><br>
+    名：<input type="text" v-model="lastName"><br>
+    全名：<span>{{fullName}}</span>
+  </div>
+
+
+
+  <script>
+    const vm = new Vue({
+      el: '#root',
+      data: {
+        name: '傻逼',
+        firstName: '姓',
+        lastName: '名',
+      },
+      computed: {//计算属性computed：用已有的属性计算的一个全新的属性
+        fullName: {  //把计算过程配置成一个对象  最终出现在vm上
+          get() {  //需要配置getter
+            return this.firstName + this.lastName //要用this调用，vue把这里的getter的this指向了vm
+            //get调用的时候：1.初次读取fullname时 2.所依赖的数据（firstname...）发生变化时
+            //其他时候存在缓存里
+            //methods没有缓存
+          },
+          set(value) {  //当fullname被修改时才调用
+            const arr = value    //装进数组
+            this.firstName = arr[0]  //要改所依赖的数据
+            this.lastName = arr[1]
+            /*
+            如果只有getter，可简写为
+            fullname(){...return...}
+            */
+          }
+        }
+      }
+
+    })
+
+
+
+
+  </script>
+</body>
+
+</html>

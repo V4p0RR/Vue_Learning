@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="app"> <!--视图模型 -->
+    <input type="text" v-model="message">
+    {{message}}
+  </div>
+  <script>
+    //定义vue对象
+    new Vue({
+      el: "#app", //vue接管的区域
+      data: {
+        message: "Hello Vue"
+      }
+    })
+  </script>
+</body>
+
+</html>

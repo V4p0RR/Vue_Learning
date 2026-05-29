@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="root">
+    <h1>你好，{{name}}</h1>
+  </div>
+
+  <script>
+
+    const vm = new Vue({
+      // el: '#root', 第一种指定方法
+      /*data: {
+        name: "傻逼", //data的第一种写法 对象式
+      },*/
+
+      //data的第二种写法  函数式 必须返回对象
+      data() {
+        //console.log('@@@', this)调用者是vue实例对象 
+        return {  //把需要用到的写在返回对象里 不能写箭头函数
+          name: '傻逼',
+        }
+      }
+    })
+    vm.$mount('#root')  //可用另一种方法指定容器，挂载的地方
+
+    //由vue所管理的函数不要写箭头函数 不然this就不再是vue实例
+  </script>
+</body>
+
+</html>

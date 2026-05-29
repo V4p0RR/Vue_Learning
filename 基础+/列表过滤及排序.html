@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    <h1>你好{{name}}</h1>
+    <input type="text" placeholder="请输入名字" v-model="keyWord">
+    <ul>
+      <li v-for="(person, index) in filPersons" :key="filPersons.id">
+        {{person.name}}--{{person.age}}
+      </li>
+    </ul>
+
+
+  </div>
+
+
+
+  <script>
+
+
+    const vm = new Vue({
+      el: '#root',
+      data: {
+        name: 'xx',
+        keyWord: '',
+        persons: [
+          { id: "01", name: '傻逼1', age: 25 },  //必须给每一个元素加id标识
+          { id: '02', name: '傻逼2', age: 128 },
+          { id: '03', name: '傻逼3', age: 54 },
+        ],
+
+      },
+
+      computed: {
+        filPersons() {
+          return this.persons.filter((p) => {//过滤 p为数组里的每一个对象
+            return p.name.indexOf(this.keyWord) !== -1 //不存在返回-1，存在返回下标 空字符串''默认存在，下标为0
+          })
+
+        }
+      },
+    })
+
+  </script>
+</body>
+
+</html>

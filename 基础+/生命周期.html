@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    <h1 :style="{opacity}">你好，{{name}}</h1>
+    <!--属性同名简写-->
+    <h1>当前的n值为：{{n}}</h1>
+    <button @click="add">点我n++</button>
+    <button @click="stop">点我停止变换</button>
+  </div>
+
+
+
+  <script>
+
+    const vm = new Vue({
+      el: '#root',    //如果不写模板template，默认把el指向的当作模板
+      data: {
+        name: '傻逼！',
+        n: 0,
+        opacity: 1,  //透明度
+      },
+      //生命周期函数
+      mounted() { //vue完成模板的解析并把初始真实的dom元素放入页面后（完成挂载）调用，只调一次
+        this.si = setInterval(() => {
+          this.opacity -= 0.01
+          if (this.opacity <= 0) {  //this指向vm或组件实例对象
+            this.opacity = 1
+          }
+        }, 16)
+      },
+      methods: {
+        add() {
+          this.n++
+        },
+        stop() {
+          this.$destroy()  //销毁vm实例
+        }
+      },
+      beforeDestroy() {
+        clearInterval(this.si)  //在销毁之前清除定时器
+      },
+    })
+
+
+
+  </script>
+</body>
+
+</html>

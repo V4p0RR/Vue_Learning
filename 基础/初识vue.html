@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script type="text/javascript" src="/vue.js/vue.js"></script> <!--引入vue-->
+</head>
+
+<body>
+  <div id="root">
+    <h1>Hello,{{name}}!</h1> <!--插值，用两对花括号，放js表达式-->
+  </div> <!--加入了一些vue语法，称为vue模板，经过解析变成正常的html片段-->
+  <script>
+    const x = new Vue({ //只传一个配置对象参数
+      el: '#root',  //元素选择器el 指定当前vue为哪个容器服务 值通常为css选择器字符串
+      data: {  //data存储数据，供el指定的容器使用
+        name: 'Vue',
+      }
+    })
+    //注意：容器和vue实例一一对应，不能多对一或一对多
+
+
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    <h1>你好{{name}}</h1>
+    <h1>当前n的值为{{n}}</h1>
+    <h2>放大十倍后的值为<span v-big="n"></span></h2>
+    <button @click="n++">点我n++</button>
+    <input type="text" v-fbind="n">
+  </div>
+
+
+
+  <script>
+
+    const vm = new Vue({
+      el: '#root',
+
+      data: {
+        name: 'xx',
+        n: 1,
+      },
+      directives: {  //指令写在这里面
+        //自定义指令的函数写法
+        big: function (element, binding) { //第一个参数为真实的dom标签 第二个为绑定，里面有value值，代表n
+          console.log(binding.value)
+          element.innerText = binding.value * 10
+        },
+        //big何时被调用？1.指令与元素成功绑定时(一上来就调用)2.指令所在模板被重新解析时
+
+        //自定义指令的对象写法
+        fbind: { //可以放很多函数 有规范 都有两个参数 常用三个：
+ /*简写形式*/bind(element, binding) {//当指令与元素成功绑定时调用
+            element.value = binding.value
+          },
+          inserted(element, binding) { //指令所在元素被插入页面时调用
+            element.focus()
+          },
+          update(element, binding) {//指令所在模板被重新解析时调用
+            element.value = binding.value
+            element.focus()
+          }
+        }
+
+      }
+
+
+    })
+
+
+
+
+    // 全局指令：
+    //Vue.directive(指令名，配置对象（或回调函数）)
+    //指令如果有多个单词，用keke-jjj形式命名，不要用驼峰
+  </script>
+</body>
+
+</html>

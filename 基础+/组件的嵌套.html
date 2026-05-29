@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="root">
+    <school></school>
+    <br>
+  </div>
+
+
+  <script type="text/javascript">
+
+    //创建student组件 (子组件要定义在父组件之前！)
+    const student = Vue.extend({
+      data() {
+        return {
+          name: '傻逼',
+          age: 18,
+        }
+      },
+
+      template: `
+      <div>
+         <h2>学生名称：{{name}}</h2>
+         <h2>学生年龄：{{age}}</h2>
+      </div>
+      `,
+
+    })
+
+
+
+    //创建school组件
+    const school = Vue.extend({
+
+      data() {
+        return {
+          schoolName: '贵州大学',
+          schoolAddress: '花溪',
+        }
+      },
+
+      template: `
+    <div>
+      <h1>学校名称：{{schoolName}}</h1>
+      <h1>学校地址：{{schoolAddress}}</h1>
+      <student></student>
+      <button @click="showName">点我提示学校名</button>
+    </div>
+     ` ,
+      methods: {
+        showName() {
+          alert(this.schoolName)
+        },
+      },
+
+      components: { //把子组件注册在父组件里面,并在父组件里面使用
+        student: student,
+      },
+
+    })
+
+    //一般用一个叫app的组件来管理全部的组件，app由vm控制
+
+    const vm = new Vue({
+      el: '#root',
+      components: {
+        school,
+      }
+    })
+
+  </script>
+</body>
+
+</html>

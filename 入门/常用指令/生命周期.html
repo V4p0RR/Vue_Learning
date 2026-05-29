@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="js/vue.js"></script>
+</head>
+
+<body>
+
+  <div id="app"></div>
+
+  <script>
+    /*
+    vue的生命周期有八个阶段，每触发一个生命周期事件，自动
+    执行一个生命周期方法（钩子）
+    主要掌握mounted方法 （挂载完成）
+    与methods对象平级
+    一旦挂载完成,vue初始化成功,html页面渲染成功，就执行mounted方法
+    
+    */
+
+    new Vue({
+      el: "#app",
+      data: {
+
+      },
+      methods: {
+
+      },
+      mounted() {
+        alert("vue挂载完成,发送请求到服务端")
+      },
+    })
+  </script>
+</body>
+
+</html>

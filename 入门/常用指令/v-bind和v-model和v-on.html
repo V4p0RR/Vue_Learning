@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="js/vue.js"></script>
+</head>
+
+<body>
+
+  <!--格式如下-->
+  <div id="app">
+    <a v-bind:href="url">卧槽</a> <!--绑定超链接-->
+    <!--<a :href = "url"></a>  简化写法 省略v-bind -->
+
+    <input type="text" v-model="url"> <!--输入的数据会自动绑定到url上 双向绑定-->
+    <!--表单输入的内容也会改变上面的url-->
+
+    <input type="button" value="按钮" v-on:click="handle()">
+    <!--或者@click = "handle()"-->
+
+  </div>
+  <script>
+    //v-bind 为HTML标签绑定属性值 如设置href css等
+    //v-model  在表单元素上创建双向数据绑定
+    //通过这两个命令绑定的变量必须在数据模型中声明
+    //v-on 为HTML标签绑定事件
+
+    new Vue({
+      el: "#app",
+      data: {  //变量定义在data属性当中
+        url: "https://www.baidu.com" //动态绑定url
+      },
+      methods: {  //函数放在method属性当中
+        handle: function () {
+          alert('点击了！！')
+        }
+      },
+    })
+
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="/vue.js/vue.js"></script>
+</head>
+
+<body>
+  <div id="root">
+    <h1>你好{{name}}</h1>
+    <a href="http://www.baidu.com" @click.prevent="showInfo">点我</a>
+    <!--在事件后面加.prevent时间修饰符阻止默认行为-->
+
+    <div @click="showInfo">
+      <button @click.stop="showInfo">点我</button>
+    </div><!--阻止事件冒泡.stop 在里层加-->
+
+    <button @click.once="showInfo">点我</button>
+    <!--事件只触发一次-->
+  </div>
+  <!--
+  vue中事件修饰符：
+  1.prevent：阻止默认事件
+  2.stop：阻止事件冒泡
+  3.once：事件只触发一次
+  4.capture：使用事件的捕获模式
+  5.self：只有event.target是当前操作的元素才会触发事件
+  6.passive：事件的默认行为立即执行，无需等待事件回调执行完毕
+-->
+
+  <!-- 事件捕获(从外到里)->事件冒泡（执行）（从里到外） -->
+  <script>
+
+    const vm = new Vue({
+      el: '#root',
+      data: {
+        name: '傻逼',
+      },
+      methods: {
+        showInfo() {
+          alert('卧槽')
+        }
+      },
+    })
+
+  </script>
+</body>
+
+</html>

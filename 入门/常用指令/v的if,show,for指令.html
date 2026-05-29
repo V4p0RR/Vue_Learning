@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="js/vue.js"></script>
+</head>
+
+<body>
+  <div id="app">
+    <!--年龄{{age}}-->
+    <!--补充：html插值表达式 和js不一样 {{值}} 里面可以进行表达式运算-->
+
+    <input type="text" v-model="age">
+    <span v-if="age<=35">年轻人</span>
+    <span v-else-if="age>35&&age<60">中年人</span>
+    <span v-else>老年人</span>
+
+    <span v-show="age<=35">年轻人</span>
+
+    <div v-for="(addr, index) in addrs">{{index + 1}}:{{addr}}</div> <!--arr:遍历出来的元素 index:索引，从0开始-->
+    <div v-for="addr in addrs">{{addr}}</div>
+  </div>
+
+
+  <script>
+    /*
+    v-if,v-else-if,v-else都是条件性的渲染元素，判定为true时渲染
+    v-show 根据条件展示某元素，区别在于切换的是display属性的值
+    v-for 列表渲染，遍历容器的元素或对象的属性
+    */
+
+    new Vue({
+      el: "#app",
+      data: {
+        age: 20,
+        addrs: ["贵州", "花溪", "贵阳", "南明"]
+      },
+      methods: {
+
+      },
+    })
+
+  </script>
+
+</body>
+
+</html>

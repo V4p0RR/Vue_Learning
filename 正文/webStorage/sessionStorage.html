@@ -1,0 +1,52 @@
+<!--会话存储 浏览器一关就没了-->
+<!--所有api和local storage一样-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sessionStorage</title>
+</head>
+
+<body>
+
+  <h1>sessionStorage</h1>
+  <button onclick="saveData()">点我保存一个数据</button>
+  <button onclick="readData()">点我读取一个数据</button>
+  <button onclick="deleteData()">点我删除一个数据</button>
+  <button onclick="deletaAllData()">点我清空所有数据</button>
+
+  <script>
+    let p = { 'name': '张三', 'age': 18 }
+
+
+    function saveData() {
+      sessionStorage.setItem('name', '傻逼') //往本地存储加东西,都得是字符串
+      sessionStorage.setItem('person', JSON.stringify(p)) //如果存的是对象，要把他转换成json，不然存的是对象的tostring方法
+    }
+
+    function readData() {
+      console.log(sessionStorage.getItem('name')); //返回对应的字符串
+      console.log(sessionStorage.getItem('person'))
+      const result = sessionStorage.getItem('person')
+      console.log(JSON.parse(result)) //可以把对象字符串转换成对象输出
+      //如果没有，则返回null
+    }
+
+
+    function deleteData() {
+      sessionStorage.removeItem('name')
+    }
+
+    function deletaAllData() {
+      sessionStorage.clear()//清空
+    }
+
+  </script>
+
+
+
+</body>
+
+</html>
